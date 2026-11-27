@@ -82,6 +82,7 @@ ler_opcao(Max, Opcao) :-
     cor_amarelo, cor_negrito, write('-> '), cor_reset,
 
     read_line_to_string(user_input, Texto),
+    tocar_musica('start.mp3'), sleep(2), parar_musica,
 
     % Semelhante a estrutura condicional
     (   number_string(Num, Texto),
@@ -92,6 +93,27 @@ ler_opcao(Max, Opcao) :-
     ;   nl,
         cor_amarelo, cor_negrito, write('Opção inválida. Tente novamente...'), cor_reset,
         ler_opcao(Max, Opcao)
+    ).
+
+ler_opcao(Max, Opcao, escolha) :-
+    nl, nl,
+    cor_ciano, cor_negrito, write('-> '), cor_reset,
+
+    read_line_to_string(user_input, Texto),
+    tocar_musica('selectChoice.mp3'), sleep(1.5), parar_musica,
+
+    % Semelhante a estrutura condicional
+    (   number_string(Num, Texto),
+        integer(Num),
+        Num >= 1,
+        Num =< Max,
+        tocar_musica('selectChoice.mp3'),
+        parar_musica, sleep(2)
+
+    -> Opcao = Num
+    ;   nl,
+        cor_amarelo, cor_negrito, write('Opção inválida. Tente novamente...'), cor_reset,
+        ler_opcao(Max, Opcao, escolha)
     ).
 
 
@@ -117,10 +139,6 @@ cor_italico :-
 
 cor_reset :-
     write('\e[0m').
-
-
-
-
 
 
 % Exibir o menu principal - Aqui está toda a lógica de apresentação do Menu Inicial
@@ -159,7 +177,7 @@ caixa_escolha(Escolha1, Escolha2, Opcao) :-
     desenhar_caixa(1, Escolha1, LarguraMax),
     desenhar_caixa(2, Escolha2, LarguraMax),
 
-    ler_opcao(2, Opcao).
+    ler_opcao(2, Opcao, escolha).
     
 
 

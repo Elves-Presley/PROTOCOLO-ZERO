@@ -1,4 +1,3 @@
-:- consult('src/funcionalidade.pro').
 
 menu_titulo :-
     write('                                                                            
@@ -18,14 +17,8 @@ ato_titulo_1 :-
 [0;37m ▐▌ ▐█▌     ██    ▐█▌ ▐█▌       ██ [0m
 [0;37m▄█▄ ▄██▄   ▄██▄    ▀█▄█▀       ▄██▄[0m').
 
-endind_1 :- 
-  cor_vermelho, cor_negrito,
-  write('                                                                          
-                                                                          
+ending_1 :- 
+  write('
 ▄████▄   ██      ▄▄▄  ▄▄▄▄▄ ▄▄ ▄▄   █████▄ ▄▄▄▄▄ ▄▄▄▄   ▄▄▄▄  ▄▄▄  ▄▄  ▄▄ 
 ██▄▄██   ██     ██▀██   ▄█▀ ▀███▀   ██▄▄█▀ ██▄▄  ██▄█▄ ███▄▄ ██▀██ ███▄██ 
-██  ██   ██████ ██▀██ ▄██▄▄   █     ██     ██▄▄▄ ██ ██ ▄▄██▀ ▀███▀ ██ ▀██ 
-                                                                          '), cor_reset, cor_vermelho, nl,
-repetir_char('─', 102), cor_negrito, nl,
-escrever_lento("\nVocê foi uma pessoa muito preguiçosa..."), nl,
-pausar, iniciar.
+██  ██   ██████ ██▀██ ▄██▄▄   █     ██     ██▄▄▄ ██ ██ ▄▄██▀ ▀███▀ ██ ▀██ ').
