@@ -1,5 +1,6 @@
 % Código feito por IA simplimente para tocar a música em segundo plano. Estudamos um pouco do código mas achamos um pouco complexo
 % Vamos estudar esse predicado depois
+:- dynamic musica_atual_pid/1.
 
 tocar_musica(NomeArquivo) :-
     parar_musica,
@@ -10,9 +11,9 @@ tocar_musica(NomeArquivo) :-
     exists_file(CaminhoAbsoluto),
     prolog_to_os_filename(CaminhoAbsoluto, CaminhoWindows),
 
-    % Usa PresentationCore (MediaPlayer moderno do Windows) em vez do winmm.dll antigo
+    % Adicionado WindowsBase e Dispatcher::Run() para processar o evento MediaEnded
     format(atom(ComandoPS),
-        'Add-Type -AssemblyName presentationCore; $p = New-Object System.Windows.Media.MediaPlayer; $p.Open([uri]~c~w~c); $p.add_MediaEnded({ $p.Position = [TimeSpan]::Zero; $p.Play() }); $p.Play(); while($true) { Start-Sleep -Seconds 1 }',
+        'Add-Type -AssemblyName PresentationCore, WindowsBase; $p = New-Object System.Windows.Media.MediaPlayer; $p.Open([uri]~c~w~c); $p.add_MediaEnded({ $p.Position = [TimeSpan]::Zero; $p.Play() }); $p.Play(); [System.Windows.Threading.Dispatcher]::Run()',
         [34, CaminhoWindows, 34]),
 
     process_create(

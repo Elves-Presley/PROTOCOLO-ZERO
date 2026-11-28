@@ -3,6 +3,57 @@
 :- consult('src/artsASCII.pro').
 
 
+%Meu minigame
+minigame_fugir(Resultado, Palavra, Tempo) :-
+    nl,
+    escrever_lento("Digite: ", 0.07), sleep(3), cor_azul, cor_negrito, format('~s', [Palavra]), nl, cor_reset,
+    write('-> '), flush_output,
+
+    get_time(Inicio),
+    read_line_to_string(user_input, Resposta),
+    get_time(Fim),
+    
+    TempoGasto is Fim - Inicio,
+
+    (   Resposta == Palavra, TempoGasto =< Tempo ->
+
+        cor_ciano, nl,
+        escrever_lento("Great!!", 0.7), nl, cor_reset,
+
+        Resultado = sucesso %Pode ser fracasso
+    ;   TempoGasto > Tempo ->
+        
+        cor_vermelho, nl,
+        escrever_lento("Loser!!", 0.7), nl, cor_reset,
+
+        Resultado = falha
+
+    ;   cor_vermelho, nl,
+        escrever_lento("ERRO!!", 1), nl, cor_reset,
+        Resultado = falha
+    ),
+    minigame_result(Resultado).
+
+minigame_result(Resultado) :-
+
+    (   Resultado == falha ->
+
+        tocar_musica('machadada.mp3'), sleep(3),
+        processar_escolha6_2(1)
+
+    ;   Resultado == sucesso ->
+        true
+    ).
+    
+
+
+
+
+
+
+
+%Historia
+
 introducao_do_jogo :-
     limpar_tela,
     tocar_musica('teclado.mp3'), nl,
@@ -259,7 +310,7 @@ processar_escolha4(2) :-
     caixa_dialogo("Higor", "Kaio...."), caixa_dialogo("Higor", "Desculpe kaio..."), nl,
 
     caixa_narrador("Higor sai da sala...\nAo fundo foi possível notar um grito de desespero de Kaio..."),
-    caixa_narrador("Contudo, Higor rejeitou a realidade no fundo da sua alma...\nAgora no lado de fora da sala no corredor destruido..."), nl, parar_musica,
+    caixa_narrador("Contudo, Higor rejeitou a realidade no fundo da sua alma...\nAgora no lado de fora da sala no corredor destruido..."), nl,
 
     caixa_dialogo("Higor", "O que eu faço agora...Estou perdido..."), caixa_narrador("Higor vê uma pessoa conhecida que parecia estar fugindo de alguns infectados, você conhece ele! Era Miguel Lisboa"),
 
@@ -314,7 +365,7 @@ processar_escolha5(2) :-
     caixa_dialogo("Higor", "Eles não são muito rápidos, mas tem muita força individual..."), caixa_dialogo("Higor", "É como se fossem 'metade robôs'"),
 
     caixa_dialogo("Higor", "Plano B: O circular do CI, acho que tô vendo outros alunos ali...Parecem estar brigando?!"),
-    caixa_dialogo("Higor", "Seria mais simples, tem poucos zumbis nesse caminho, o problema é aquele grandão ali..."), parar_musica, sleep(2),
+    caixa_dialogo("Higor", "Seria mais simples, tem poucos zumbis nesse caminho, o problema é aquele grandão ali..."), sleep(2),
 
     caixa_narrador("Tinha um zumbi que era bem maior que os demais, um dos seus braços estava completamente com peças róboticas\nEle parecia estar de olho em qualquer um que aparecesse..."),
     caixa_narrador("Era o prof. Pômulo...\nO braço onde ele levou a mordida ficou gigante e com várias partes afiadas..."), caixa_dialogo("Higor", "Vamos lá, idependente do que eu escolher...não vai ser fácil..."),
@@ -324,17 +375,17 @@ processar_escolha5(2) :-
     processar_escolha6_2(Opcao).
 
 processar_escolha6_2(1) :-
-    tocar_musica('dangarompaAction2'), sleep(2),
+    tocar_musica('dangarompaAction2.mp3'), sleep(2),
 
     caixa_dialogo("Higor", "Vamoooo!"), caixa_narrador("Higor olha ao redor e encontra uma bara de ferro solta do destroços do teto..."),
-    caixa_dialogo("Higor","Vai ser difícil mas é isso ou morrer!"), caixa_narrador("Higor pega a barra de ferro e avança na visão de todos os zumbis na direção do carro"),
+    caixa_dialogo("Higor", "Vai ser difícil mas é isso ou morrer!"), caixa_narrador("Higor pega a barra de ferro e avança na visão de todos os zumbis na direção do carro"), nl, nl,
 
-    escrever_lento("Agora vai começar um pequeno minigame. Palavras vão aparecer na tela e voce tem que digitar ela no tempo certo...", 0.09),
-    escrever_lento("\nCaso o contrario...", 0.09), nl,
-    escrever_lento("\nAlém disso, o tempo é secreto...😈 😈\nBoa Sorte!\", 0.09), nl,
+    escrever_lento("Agora vai começar um pequeno minigame. Palavras vão aparecer na tela e voce tem que digitar ela no tempo certo...", 0.09), nl,
+    escrever_lento("Caso o contrario...", 0.09), nl,
+    escrever_lento("Além disso, o tempo é secreto...Boa Sorte!", 0.09), nl,
 
 
-    caixa_dialogo("Higor", "Vamos lá! Vem pra cima fracotes!"),
+    caixa_dialogo("Higor", "Vem pra cima, fracotes!"),
 
     caixa_narrador("Um zumbi avança rápido em direção a Higor"), pausar,
 
@@ -346,41 +397,27 @@ processar_escolha6_2(1) :-
 
     caixa_dialogo("Higor", "Solta bixo feio!!"),
 
-    minigame_fugir(Resutado, "Chutar a cabeça dele!", 6),
+    minigame_fugir(Resutado, "Chutar a cabeça dele!", 7),
 
     caixa_dialogo("Higor", "Solta bixo feio!!"), caixa_narrador("Higor acerta u chute em cheio na cabeça do zumbi que estava bem ali..;"),
 
     caixa_dialogo("Higor", "Falta bem pouco agora! Eu já estou bem próximo do carro!"), caixa_narrador("Higor chega bem próximo ao carro mas algo cai em cima dele..."),
 
     caixa_narrador("Um zumbi pulou do teto do CI o derrubando no chão..."), caixa_dialogo("Higor", "Ahhh, que droga! Me larga"), caixa_narrador("Outros zumbis começam a se aproximar rapidamente..."),
-    caixa_dialogo("Higor", "Soltaaa! Eu não quero morrer!"), 
+    caixa_dialogo("Higor", "Soltaaa! Eu não quero morrer!"),
 
-    minigame_fugir(Resultado, "eU nAo qUeRo mOrREr, nAO QUeRo MorrEr", 35), caixa_dialo("Higor", "Eu não quero morrer!"),
+    minigame_fugir(Resultado, "eU nAo qUeRo mOrREr, nAO QUeRo MorrEr", 25), caixa_dialo("Higor", "Eu não quero morrer!"),
 
     caixa_narrador("Higor consegue se desvencilhar do zumbi e ir em direção ao carro"), caixa_dialogo("Higor", "Agora é só entrar! Vai, liga, liga, liga!"),
-    caixa_dialogo("Higor", "Boaaa, ligou! Vamos lá!"), parar_musica, 
+    caixa_dialogo("Higor", "Boaaa, ligou! Vamos lá!"), parar_musica, tocar_musica('TheRunnerAndTheCrush.mp3'), sleep(5), nl,
 
     caixa_narrador("Higor consegue fugir de carro e avisar seus familiares sobre o ocorrido\nHigor e sua família conseguiram fugir de João Pessoa, mas agora, em quarentena, eles assistem pela TV\no apocalipse em João Pessoa. As forças armadas foram chamadas e a cidade estava cercada"), nl, nl,
 
     cor_vermelho, ending_3, nl,
     repetir_char('─', 102), nl,
     cor_negrito, sleep(2), escrever_lento("Você se esforçou para garantir sua sobrevivência...", 0.09), nl, sleep(10), pausar,
-    iniciar
-
-
-
-    
-
-
-
-
-
-
-
-
-
-
     iniciar.
+
 
 processar_escolha6_2(2) :-
     iniciar.
