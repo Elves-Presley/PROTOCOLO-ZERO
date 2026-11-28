@@ -10,20 +10,21 @@ tocar_musica(NomeArquivo) :-
     exists_file(CaminhoAbsoluto),
     prolog_to_os_filename(CaminhoAbsoluto, CaminhoWindows),
 
-    % Usa ~c com código 34 para injetar aspas duplas limpas sem quebrar o PowerShell
+    % Usa PresentationCore (MediaPlayer moderno do Windows) em vez do winmm.dll antigo
     format(atom(ComandoPS),
-        'Add-Type -TypeDefinition \'using System.Runtime.InteropServices; public class Audio { [DllImport("winmm.dll")] public static extern int mciSendString(string command, System.Text.StringBuilder buffer, int bufferSize, System.IntPtr hwndCallback); }\'; [Audio]::mciSendString(\'open ~c~w~c type mpegvideo alias bgm\', $null, 0, [IntPtr]::Zero); [Audio]::mciSendString(\'play bgm repeat\', $null, 0, [IntPtr]::Zero); while($true) { Start-Sleep -Seconds 1 }',
+        'Add-Type -AssemblyName presentationCore; $p = New-Object System.Windows.Media.MediaPlayer; $p.Open([uri]~c~w~c); $p.add_MediaEnded({ $p.Position = [TimeSpan]::Zero; $p.Play() }); $p.Play(); while($true) { Start-Sleep -Seconds 1 }',
         [34, CaminhoWindows, 34]),
 
     process_create(
         path(powershell),
         ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', ComandoPS],
-        [process(PID)]
+        [stdin(null), stdout(null), stderr(null), process(PID)]
     ),
-    assertz(musica_atual_pid(PID)).
+    assertz(musica_atual_pid(PID)), !.
 
 parar_musica :-
     (   retract(musica_atual_pid(PID))
     ->  catch(process_kill(PID), _, true)
     ;   true
     ).
+

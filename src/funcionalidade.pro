@@ -1,4 +1,5 @@
 :- consult('src/artsASCII.pro').
+:- consult('src/ato_1.pro').
 :- consult('src/audio.pro').
 :- dynamic tem_item/1.
 
@@ -203,6 +204,45 @@ pegar_item(Item) :-
 %Resetar o inventário
 resetar_inventario :-
     retractall(tem_item(_)).
+
+
+
+%Meu minigame
+% Exemplo: O jogador tem 3 segundos para digitar "esquivar"
+minigame_fugir(Resultado, Palavra, Tempo) :-
+    nl,
+    write('Digite ~s.', [Palavra]), nl,
+    write('-> '),
+
+    get_time(Inicio),
+    read_line_to_string(user_input, Resposta),
+    get_time(Fim),
+    
+    TempoGasto is Fim - Inicio,
+
+    (   Resposta == Palavra, TempoGasto =< Tempo ->
+
+        cor_ciano, nl,
+        escrever_lento("Great!!", 0.7), cor_reset,
+
+        Resultado = sucesso %Pode ser fracasso
+    ;   TempoGasto > Tempo ->
+        
+        cor_vermelho, nl,
+        escrever_lento("Loser!!", 0.7), cor_reset,
+
+        Resultado = falha
+
+    ;   cor_vermelho, nl,
+        escrever_lento("ERRO!!", 1), cor_reset,
+        Resultado = falha
+    ),
+    minigame_result(Resultado).
+
+minigame_result(falha) :-
+    tocar_musica('machadada.mp3'), sleep(3),
+    processar_escolha6_2(1).
+
     
 
 

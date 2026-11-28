@@ -5,10 +5,11 @@
 
 introducao_do_jogo :-
     limpar_tela,
-    tocar_musica('teclado.mp3'),
-    cor_negrito, sleep(2), escrever_lento("Bem vindo ao protocolo zero! Um jogo desenvolvido por log.studios. Cuidado! Suas escolhas são importantes.\n\n Boa Sorte 😀\n\n", 0.07), nl,
-    parar_musica, sleep(2), tocar_musica('teclado.mp3'),
-    parar_musica, cor_reset,
+    tocar_musica('teclado.mp3'), nl,
+    cor_negrito, escrever_lento("Bem vindo ao protocolo zero! Um jogo desenvolvido por log.studios.", 0.07), tocar_musica('teclado.mp3'),
+    escrever_lento("\nCuidado! Suas escolhas são importantes.\n\n Boa Sorte 😀\n\n", 0.07),
+    parar_musica, sleep(2),
+    cor_reset,
     pausar,
     cena_introducao.
 
@@ -31,9 +32,9 @@ processar_escolha1(1) :-
     sleep(2),
     caixa_dialogo("Higor", "Rapaz, não irei para aula! Vou é jogar GTA VI !"),
     caixa_narrador("Higor decide faltar para jogar GTA VI o dia todo! Então depois de algumas horas rolando a for you do tik tok ele liga\no PC para enfim jogar o tão esperado GTA VI, porém para tristeza dele, GTA VI foi lançado apenas para console...\nEntão ele passa 30 minutos chorando enquanto olhava pela janela do seu quarto o mundo sendo destruído."), nl, nl,
-    cor_vermelho, ending_1,nl,
+    cor_vermelho, ending_1, nl,
     repetir_char('─', 102), nl,
-    cor_negrito, sleep(2), escrever_lento("Você foi uma pessoa muito preguiçosa...", 0.07), nl, pausar,
+    cor_negrito, sleep(2), escrever_lento("Você foi uma pessoa muito preguiçosa...", 0.09), nl, pausar,
     iniciar.
 
 processar_escolha1(2) :-
@@ -62,9 +63,9 @@ processar_escolha2(1) :-
 
     caixa_dialogo("Higor", "Que prova do cão menino..."),
     caixa_dialogo("Prof. Pômulo", "Pessoal, acabei de corrigir as provas..."),
-    caixa_narrador("Põmulo é o professor de Arquitetura de Computadores da turma do 2° Período.\n"),
+    caixa_narrador("Pômulo é o professor de Arquitetura de Computadores da turma do 2° Período.\n"),
     caixa_dialogo("Kaio", "Eae, Higor, como foi a prova cara?"),
-    caixa_dialogo("Higor", "Acho que não foi bem mano..."),
+    caixa_dialogo("Higor", "Acho que não fui bem mano..."),
     caixa_dialogo("Kaio", "Você é sempre pessimista né Higor"),
     caixa_dialogo("Prof. Pômulo", "Pessoal já venho aqui anunciar que estou desapontado com as notas... Kaio, você tirou 3."),
     caixa_dialogo("Kaio", "Passei a madrugada estudando pra isso, que droga!"),
@@ -72,6 +73,8 @@ processar_escolha2(1) :-
 
     caixa_narrador("😭 😭 😭 😭 😭 😭 😭 😭"),
 
+
+    caixa_dialogo("Kaio", "Ah, poderia ser bem pior né Higor..."),
     caixa_dialogo("Higor", "Kaio, você sabia que as vezes eu repenso sobre a nossa relação de amizade?"),
     caixa_narrador("Prof Pômulo estava a falar o restante das notas quando um barulho estranho o interrompeu..."),
     tocar_musica('quebrando.mp3'), sleep(2), parar_musica,
@@ -94,20 +97,67 @@ processar_escolha2(2) :-
     tocar_musica('ambiente1.mp3'),
     caixa_dialogo("Higor", "Legal, bem que eu queria mostrar isso pra Kaio!"),
     cor_ciano, cor_negrito, write('WALKIE-TALKIE ADICIONADO AO INVENTÁRIO!'), cor_reset, nl,
-    iniciar.
+
+    caixa_narrador("Levar um Walkie-Talkie de brinquendo que recebeu de Assis 3 anos atrás, como se isso fosse ser útil..."),
+    caixa_dialogo("Higor", "Ei! Me lembro que fiquei muito feliz com esse presente!"),
+    caixa_dialogo("Higor", "Além disso, Narrador, não quebre a quarta parede cara, deixa o pessoal jogar!"),
+
+    caixa_narrador("Tudo bem, eu entendi :3"),
+    caixa_dialogo("Higor", "Caramba! Olha só, vou perder tempo com você e acabo me atrasando!"),
+    caixa_narrador("Descupe, poxa...Eu estou fazendo o meu máximo 😭"), nl,
+    caixa_narrador("Higor se apressa o mais rápido que pode para o Centro de Informática"), tocar_musica('correndo.mp3'), pausar, parar_musica,
+
+    caixa_narrador("Algum tempo depois..."), tocar_musica('TypeMoon-6.mp3'), sleep(2),
+
+    caixa_dialogo("Higor", "Que prova do cão menino..."),
+    caixa_dialogo("Prof. Pômulo", "Pessoal, acabei de corrigir as provas..."),
+    caixa_narrador("Pômulo é o professor de Arquitetura de Computadores da turma do 2° Período.\n"),
+    caixa_dialogo("Kaio", "Eae, Higor, como foi a prova cara?"),
+    caixa_dialogo("Higor", "Acho que não fui bem mano..."),
+    caixa_dialogo("Kaio", "Você é sempre pessimista né Higor"),
+    caixa_dialogo("Prof. Pômulo", "Pessoal já venho aqui anunciar que estou desapontado com as notas... Kaio, você tirou 3."),
+    caixa_dialogo("Kaio", "Passei a madrugada estudando pra isso, que droga!"),
+    caixa_dialogo("Prof. Pômulo", "Foi a maior nota."),
+
+    caixa_narrador("😭 😭 😭 😭 😭 😭 😭 😭"),
+
+    caixa_dialogo("Kaio", "Ah, poderia ser bem pior né Higor..."),
+    caixa_dialogo("Higor", "Kaio acho que você está me convencendo que o machado teria bem mais utilidade..."),
+    caixa_dialogo("Kaio", "Machado?? Do que você ta falando mano?"),
+    caixa_dialogo("Higor", "Besteira, esquece..."),
+    caixa_narrador("Prof Pômulo estava a falar o restante das notas quando um barulho estranho o interrompeu..."),
+    tocar_musica('quebrando.mp3'), sleep(2), parar_musica,
+    caixa_dialogo("Prof. Pômulo", "O que será que foi isso? Um momento turma."),
+    caixa_narrador("Pômulo sai para averiguar o que causou aquele barulho"), tocar_musica('andando.mp3'), pausar,
+
+    caixa_narrador("E pouco tempo depois..."), sleep(3), tocar_musica('gritoPomulo.mp3'), sleep(5), tocar_musica('TypeMoon-14.mp3'), sleep(3),
+    caixa_dialogo("Kaio", "O que foi isso??!"), caixa_dialogo("Higor", "Eu não sei cara!"),
+
+    caixa_narrador("Algun estudantes correram para ver o que tinha acontecido\noutros ficaram paralisados..."),
+
+    caixa_dialogo("Kaio", "O que a gente faz cara?!"),
+
+    caixa_escolha('Ficar na sala', 'Sair da sala', Opcao),
+
+    processar_escolha3(Opcao).
 
 processar_escolha3(1) :-
     tocar_musica('TypeMoon-14.mp3'), sleep(3),
     caixa_dialogo("Higor", "Cara.. acho melhor ficarmos na sala, a gente não sabe qual o perigo que tem lá fora."),
     caixa_dialogo("Kaio", "Ok..."),
 
-    caixa_narrador("A turma decidiu barricar a porta com a mesa do professor, quando de repente..."), tocar_musica('romuloZumbi.mp3'), sleep(6),
+    caixa_narrador("A turma decidiu barricar a porta com a mesa do professor, quando de repente..."), tocar_musica('romuloZumbi.mp3'), caixa_dialogo("Kaio", "    !    "), caixa_dialogo("Higor", "    !    "), sleep(6),
     pausar, tocar_musica('romuloQuebrando.mp3'), sleep(4), tocar_musica('romuloQuebrando2.mp3'), sleep(3), tocar_musica('TypeMoon-14.mp3'), sleep(3),
     caixa_narrador("Pômulo dá um chute na porta a quebrando. Porém Pômulo não parecia estar bem, ele estava dando leves tremedeiras\nseus olhos estavam vermelhos, parece que ele tinha entrado em luta corporal com alguém\nalém de uma marca de mordida sangrando em seu braço"),
 
     caixa_narrador("E sem mais nem menos Pômulo soltou um grunhido que foi seguido pela invasão de\nvárias pessoas com os mesmos sintomas de Pômulo e começaram a atacar os alunos"),
 
-    caixa_narrador("Higor e Kaio tentaram sair da sala no meio daquele caos, mas quando Higor chegou a porta\nalgo puxou Kaio o derrubando no chão. O que você faz?"),
+    caixa_dialogo("Higor", "Kaio! Corre mano, por aqui!"), caixa_dialogo("Kaio", "Tô logo atrás! Corre!"),
+
+    caixa_narrador("Higor e Kaio tentaram sair da sala no meio daquele caos, mas quando Higor chegou a porta\nalgo puxou Kaio o derrubando no chão"),
+    caixa_dialogo("Kaio", "Ahhh, me larga, seu verme!"),
+
+    caixa_dialogo("Higor", "Kaio..."), sleep(2),
     caixa_escolha('Ajudar Kaio', 'Abandonar Kaio', Opcao),
 
     processar_escolha4(Opcao).
@@ -116,18 +166,24 @@ processar_escolha3(1) :-
 processar_escolha3(2) :-
     iniciar.
 
+
+
+
+    
+
+    
+
+
 processar_escolha4(1) :-
     tocar_musica('TypeMoon-14.mp3'), sleep(3),
     caixa_dialogo("Higor", "KAIOOO! NÃO VOU DEIXAR VOCÊ!"),
 
-    caixa_narrador("Higor corre em direção a Kaio desesperadamente mas não sabe bem o que fazer..."), parar_musica,
+    caixa_narrador("Higor corre em direção a Kaio que estava sendo atacado pelo monstro similar a uma biomáquina"), parar_musica,
 
     caixa_dialogo("Higor", "Eu vou...eu vou..."), sleep(5),
 
     ( tem_item(machado) ->
-    tocar_musica('dokiTriste.mp3'),sleep(10),
-    tocar_musica('correndo.mp3'),sleep(10),
-    
+
     tocar_musica('TypeMoon-14.mp3'), sleep(2),
     caixa_dialogo("Higor", "O Machado!"),
     caixa_narrador("Higor pega o machado em sua bolsa rapidamente...\nMas um zumbi com partes róboticas no rosto o aguarra"),
@@ -135,10 +191,10 @@ processar_escolha4(1) :-
 
     caixa_narrador("Higor consegue se desvencilhar do monstro semelhante a um zumbir, até que..."), sleep(2), pausar,
     tocar_musica('correndo.mp3'), sleep(3), tocar_musica('machadada.mp3'), cor_vermelho, cor_negrito, nl,
-    sleep(2), escrever_lento("Sangue", 0.3), nl, escrever_lento("Sangue\n", 0.2), nl, escrever_lento("Sangue", 0.1), nl, escrever_lento("Sangue", 0.07), cor_reset,
+    sleep(2), escrever_lento("Sangue", 0.3), nl, escrever_lento("Sangue\n", 0.2), nl, escrever_lento("Sangue", 0.1), nl, escrever_lento("Sangue", 0.07),
     tocar_musica('dokiTriste.mp3'), pausar,
 
-    caixa_dialogo("Higor", "Você está bem Kaio?"), caixa_dialogo("Kaio      ", "Muito...o...Obrigado, amigo, doeu um pouco"),
+    caixa_dialogo("Higor", "Você está bem Kaio?"), caixa_dialogo("Kaio", "Muito...o...Obrigado, amigo, doeu um pouco"),
 
     caixa_narrador("Kaio estava aparentemente bem, o zumbi robô (se é assim que podemos chamar...)\nNão mordeu ele, apesar de ter ficado com marcas por conta do impacto"),
     caixa_dialogo("Kaio", "Estou te devendo uma de verdade..."),
@@ -147,7 +203,7 @@ processar_escolha4(1) :-
     caixa_dialogo("Kaio", "Muito obrigado, você não deveria ter feito isso. Aliás...por que você tá com esse machado!?"),
 
     caixa_dialogo("Higor", "Sei lá, achei que seria útil na prova..."), caixa_dialogo("Kaio", "Cara, acho que eu é que vou repensar mais na hora de escolher amigos!"),
-    tocar_musica('ALazyPerson.mp3'), pausar, caixa_dialogo("Kaio", "Espera, esse é o Machado de Assis?!"), sleep(2), caixa_dialogo("Higor","Basicamente..." ),
+    tocar_musica('ALazyPerson.mp3'), sleep(2), caixa_dialogo("Kaio", "Espera, esse é o Machado de Assis?!"), sleep(2), caixa_dialogo("Higor","Basicamente..." ),
     caixa_dialogo("Kaio", "Carambolas, que massa! Assis é muito Top!"),
 
     caixa_narrador("Pra quem não sabe, Assis é pai de Higor...legal né? 😂😂"), caixa_dialogo("Kaio", "Opa, eae Narrador!"),
@@ -170,12 +226,46 @@ processar_escolha4(1) :-
 
     ; %Caso não tenha...
 
+    tocar_musica('TypeMoon-14.mp3'), sleep(2),
+    caixa_dialogo("Higor", "Eu não tenho nada aqui pra me ajudar..."),
+    caixa_narrador("Higor não tem nada que possa usar como arma e não vê nada útil em sua volta...\nMas mesmo assim..."),
+    caixa_dialogo("Higor", "Mas mesmo assim, Kaio é meu melhor amigo!"), parar_musica, sleep(2),
+
+    caixa_narrador("Higor corre em direção a Kaio com toda as forças."), sleep(2), pausar, tocar_musica('correndo.mp3'), sleep(3), parar_musica,
+    caixa_dialogo("Higor", "Kaio! Aguenta firme cara, vou te ajudar"), caixa_dialogo("Kaio", "Mano sai daqui, ele já me mordeu, você tem que fugir..."),
+    caixa_dialogo("Kaio", "Eu sinto que estou...mudando..."), caixa_dialogo("Higor", "Solta ele seu Zumbi de Merda! Cala boca Kaio!"), tocar_musica('zumbi1.mp3'),
+    caixa_dialogo("Higor", "SOLTAAAA!"), sleep(3), caixa_dialogo("Kaio", "HIGOOR! ATRÁS DE VO..."), tocar_musica('machadada.mp3'), sleep(2), parar_musica,
+    caixa_dialogo("Higor", "AHH!"),
+
+    tocar_musica('FriendsInDeath.mp3'), cor_vermelho, escrever_lento("S a n g u e", 0.1),nl, sleep(3),
+    escrever_lento("S a n g u e", 0.1), pausar, nl, sleep(5), cor_reset,
+
+
+    escrever_lento("Que frio...", 0.1), sleep(2), escrever_lento("\nEstou com muito sono...", 0.1), nl, nl,
+
+
+    cor_vermelho, ending_2, nl,
+    repetir_char('─', 102), nl,
+    cor_negrito, sleep(2), escrever_lento("Você pode até ter perdido...mas em nenhum momento abandonou aqueles\nQue eram especiais para você.\nMuito bem, estou orgulhoso de você...", 0.09), nl, sleep(10), pausar,
     iniciar
 
     ).
 
 processar_escolha4(2) :-
-    iniciar.
+
+    tocar_musica('FriendsInDeath.mp3'), sleep(5),
+
+    caixa_narrador("Higor está com medo, ele quer ajudar seu amigo...mas suas pernas não obedecem..."),
+    caixa_dialogo("Higor", "Kaio...."), caixa_dialogo("Higor", "Desculpe kaio..."), nl,
+
+    caixa_narrador("Higor sai da sala...\nAo fundo foi possível notar um grito de desespero de Kaio..."),
+    caixa_narrador("Contudo, Higor rejeitou a realidade no fundo da sua alma...\nAgora no lado de fora da sala no corredor destruido..."), nl, parar_musica,
+
+    caixa_dialogo("Higor", "O que eu faço agora...Estou perdido..."), caixa_narrador("Higor vê uma pessoa conhecida que parecia estar fugindo de alguns infectados, você conhece ele! Era Miguel Lisboa"),
+
+    caixa_escolha('Seguir Miguel Lisboa', 'Tentar fugir do CI', Opcao),
+
+    processar_escolha5(Opcao).
 
 processar_escolha5(1) :-
     tocar_musica('dangarompaAction.mp3'), sleep(3),
@@ -187,10 +277,10 @@ processar_escolha5(1) :-
     caixa_narrador("E até mesmo corpos de alguns alunos...eles não estavam mortos, mas estavam com caracteríticas estranhas\nalguns começavam a se levantar e ir em direção a ele lentamente..."),
 
     caixa_dialogo("Miguel", "Entrem logo imbecis!"), caixa_narrador("Ambos entram na sala, no térreo do Liepe"), caixa_dialogo("Miguel", "Acredito que vocês não sabem o que está acontecendo aqui"),
-    caixa_dialogo("Higor", "Não, tá tudo destruido, as pessoas estão malucas"), caixa_dialogo("Kaio", "Sim muito bizarro cara."), parar_musica, pausar,
+    caixa_dialogo("Higor", "Não, tá tudo destruido, as pessoas estão malucas"), caixa_dialogo("Kaio", "Sim muito bizarro cara."),
 
-    caixa_dialogo("Miguel", "Basicamente eu tenho uma teoria, vocês sabem dos computadores quânticos que chegaram aqui na Paraíba certo? Mas com certeza não sabem do projeto Éden, correto?"),
-    tocar_musica('TypeMoon-15.mp3'), sleep(3),
+    caixa_dialogo("Miguel", "Basicamente eu tenho uma teoria, vocês sabem dos computadores quânticos que chegaram aqui na Paraíba certo?"),
+    caixa_dialogo("Miguel", "Mas com certeza não sabem do projeto Éden, correto?"),
 
     caixa_dialogo("Higor", "Projeto o que?"), caixa_dialogo("Miguel", "Pois é, como eu imaginei..."),
 
@@ -210,13 +300,102 @@ processar_escolha5(1) :-
     processar_escolha6(Opcao).
 
 processar_escolha5(2) :-
+    tocar_musica('dangarompaAction.mp3'), sleep(3),
+
+    caixa_narrador("Higor enxerga uma brecha ao perceber que boa parte dos infectados está perseguindo Miguel Lisboa"),
+
+    caixa_dialogo("Higor", "Tenho que aproveitar esssa brecha, não adianta mais salvar ninguém"),
+    caixa_dialogo("Higor", "Minha vida em primeiro lugar, o azar é daquele cara!"),
+
+    caixa_narrador("Ele então consegue sair do Liepe e se depara com duas rotas de fuga..."),
+
+    caixa_dialogo("Higor", "Vamos usar a cabeça! Seu imbecil, jogo sério agora!"), caixa_dialogo("Higor", "Tá cheio de zumbi por toda a parte, eu tenho 2 escolhas... "),
+    caixa_dialogo("Higor", "Posso tentar fugir de carro. Acho que consigo fazer ligação direta em um desses..."), caixa_dialogo("Higor", "Contudo eu vou ter que passar por todos esses monstros..."),
+    caixa_dialogo("Higor", "Eles não são muito rápidos, mas tem muita força individual..."), caixa_dialogo("Higor", "É como se fossem 'metade robôs'"),
+
+    caixa_dialogo("Higor", "Plano B: O circular do CI, acho que tô vendo outros alunos ali...Parecem estar brigando?!"),
+    caixa_dialogo("Higor", "Seria mais simples, tem poucos zumbis nesse caminho, o problema é aquele grandão ali..."), parar_musica, sleep(2),
+
+    caixa_narrador("Tinha um zumbi que era bem maior que os demais, um dos seus braços estava completamente com peças róboticas\nEle parecia estar de olho em qualquer um que aparecesse..."),
+    caixa_narrador("Era o prof. Pômulo...\nO braço onde ele levou a mordida ficou gigante e com várias partes afiadas..."), caixa_dialogo("Higor", "Vamos lá, idependente do que eu escolher...não vai ser fácil..."),
+
+    caixa_escolha('Fugir de carro', 'Fugir de Circular', Opcao),
+
+    processar_escolha6_2(Opcao).
+
+processar_escolha6_2(1) :-
+    tocar_musica('dangarompaAction2'), sleep(2),
+
+    caixa_dialogo("Higor", "Vamoooo!"), caixa_narrador("Higor olha ao redor e encontra uma bara de ferro solta do destroços do teto..."),
+    caixa_dialogo("Higor","Vai ser difícil mas é isso ou morrer!"), caixa_narrador("Higor pega a barra de ferro e avança na visão de todos os zumbis na direção do carro"),
+
+    escrever_lento("Agora vai começar um pequeno minigame. Palavras vão aparecer na tela e voce tem que digitar ela no tempo certo...", 0.09),
+    escrever_lento("\nCaso o contrario...", 0.09), nl,
+    escrever_lento("\nAlém disso, o tempo é secreto...😈 😈\nBoa Sorte!\", 0.09), nl,
+
+
+    caixa_dialogo("Higor", "Vamos lá! Vem pra cima fracotes!"),
+
+    caixa_narrador("Um zumbi avança rápido em direção a Higor"), pausar,
+
+    minigame_fugir(Resultado, "Desviar", 4),
+
+    caixa_narrador("Higor desvia com muita agilidade!"),
+
+    caixa_dialogo("Higor", "Errou! Seu otário! Avançar!!"), caixa_narrador("Igor corre mas um zumbi que estava no chão agarra sua perna!"),
+
+    caixa_dialogo("Higor", "Solta bixo feio!!"),
+
+    minigame_fugir(Resutado, "Chutar a cabeça dele!", 6),
+
+    caixa_dialogo("Higor", "Solta bixo feio!!"), caixa_narrador("Higor acerta u chute em cheio na cabeça do zumbi que estava bem ali..;"),
+
+    caixa_dialogo("Higor", "Falta bem pouco agora! Eu já estou bem próximo do carro!"), caixa_narrador("Higor chega bem próximo ao carro mas algo cai em cima dele..."),
+
+    caixa_narrador("Um zumbi pulou do teto do CI o derrubando no chão..."), caixa_dialogo("Higor", "Ahhh, que droga! Me larga"), caixa_narrador("Outros zumbis começam a se aproximar rapidamente..."),
+    caixa_dialogo("Higor", "Soltaaa! Eu não quero morrer!"), 
+
+    minigame_fugir(Resultado, "eU nAo qUeRo mOrREr, nAO QUeRo MorrEr", 35), caixa_dialo("Higor", "Eu não quero morrer!"),
+
+    caixa_narrador("Higor consegue se desvencilhar do zumbi e ir em direção ao carro"), caixa_dialogo("Higor", "Agora é só entrar! Vai, liga, liga, liga!"),
+    caixa_dialogo("Higor", "Boaaa, ligou! Vamos lá!"), parar_musica, 
+
+    caixa_narrador("Higor consegue fugir de carro e avisar seus familiares sobre o ocorrido\nHigor e sua família conseguiram fugir de João Pessoa, mas agora, em quarentena, eles assistem pela TV\no apocalipse em João Pessoa. As forças armadas foram chamadas e a cidade estava cercada"), nl, nl,
+
+    cor_vermelho, ending_3, nl,
+    repetir_char('─', 102), nl,
+    cor_negrito, sleep(2), escrever_lento("Você se esforçou para garantir sua sobrevivência...", 0.09), nl, sleep(10), pausar,
+    iniciar
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
     iniciar.
+
+processar_escolha6_2(2) :-
+    iniciar.
+
+processar_escolha6_2(1) :-
+    iniciar.
+
 
 processar_escolha6(1) :-
     iniciar.
 
 processar_escolha6(2) :-
     iniciar.
+
+
 
 
 
