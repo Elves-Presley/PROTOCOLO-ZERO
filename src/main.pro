@@ -6,6 +6,7 @@
 
 
 iniciar :-
+    resetar_inventario,
     tocar_musica('menu.mp3'),
     menu_principal,
     ler_opcao(3, Opcao),

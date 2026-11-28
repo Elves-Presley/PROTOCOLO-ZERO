@@ -1,5 +1,6 @@
 :- consult('src/artsASCII.pro').
 :- consult('src/audio.pro').
+:- dynamic tem_item/1.
 
 % Efeito Datilografo - Está funcionando perfeitamente.
 escrever_lento(Texto, 0.06) :-
@@ -194,5 +195,15 @@ desenhar_caixa(Num, Texto, LarguraMax) :-
     write('┌'), repetir_char('─', LarguraMax), write('┐'), nl,
     write('│ '), cor_negrito, write(LinhaTexto), repetir_char(' ', Espacos), cor_reset, cor_ciano, write('│'), nl,
     write('└'), repetir_char('─', LarguraMax), write('┘'), cor_reset.
+
+%Você pegou um item aqui
+pegar_item(Item) :-
+    ( tem_item(Item) -> true ; assertz(tem_item(Item)) ).
+
+%Resetar o inventário
+resetar_inventario :-
+    retractall(tem_item(_)).
+    
+
 
 
