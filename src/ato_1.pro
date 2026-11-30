@@ -3,8 +3,8 @@
 :- consult('src/artsASCII.pro').
 
 
-%Meu minigame
-minigame_fugir(Resultado, Palavra, Tempo) :-
+%Meu minigame 1
+minigame_fugir(Resultado, Palavra, Tempo, GamePoint) :-
     nl,
     escrever_lento("Digite: ", 0.07), sleep(3), cor_azul, cor_negrito, format('~s', [Palavra]), nl, cor_reset,
     write('-> '), flush_output,
@@ -21,6 +21,7 @@ minigame_fugir(Resultado, Palavra, Tempo) :-
         escrever_lento("Great!!", 0.7), nl, cor_reset,
 
         Resultado = sucesso %Pode ser fracasso
+
     ;   TempoGasto > Tempo ->
         
         cor_vermelho, nl,
@@ -32,14 +33,18 @@ minigame_fugir(Resultado, Palavra, Tempo) :-
         escrever_lento("ERRO!!", 1), nl, cor_reset,
         Resultado = falha
     ),
-    minigame_result(Resultado).
+    minigame_result(Resultado, GamePoint).
 
-minigame_result(Resultado) :-
+minigame_result(Resultado, GamePoint) :-
 
-    (   Resultado == falha ->
+    (   Resultado == falha, GamePoint == ci ->
 
         tocar_musica('machadada.mp3'), sleep(3),
         processar_escolha6_2(1)
+
+    ;   Resultado == falha, GamePoint == sala ->
+        tocar_musica('machadada.mp3'), sleep(3),
+        processar_escolha3(2)
 
     ;   Resultado == sucesso ->
         true
@@ -52,8 +57,7 @@ minigame_result(Resultado) :-
 
 
 
-%Historia
-
+% Esse predicado corresponde a uma pequena intrução do nosso projeto.
 introducao_do_jogo :-
     limpar_tela,
     tocar_musica('teclado.mp3'), nl,
@@ -62,8 +66,10 @@ introducao_do_jogo :-
     parar_musica, sleep(2),
     cor_reset,
     pausar,
-    cena_introducao.
+    cena_introducao. % Cena introdução é chamada
 
+
+% Cena para a introdução da história
 cena_introducao :-
     limpar_tela,
     ato_titulo_1, nl, cor_amarelo,
@@ -73,11 +79,15 @@ cena_introducao :-
     caixa_narrador("Higor um aluno de Ciência da Computação do CI-UFPB, estava se preparando para mais um dia normal de aula"),
     caixa_dialogo("Higor", "Queria tanto jogar GTA VI hoje, será que compensa faltar as aulas de hoje?"), !,
     caixa_narrador("Higor pensa na possibilidade de se recusar a ter uma bela aventura hoje.\nSerá que é uma boa ideia?"), !,
-    caixa_escolha('Ficar em Casa', 'Ir para o CI', Opcao), 
+    caixa_escolha('Ficar em Casa', 'Ir para o CI', Opcao),
     
 
+    % Processa a primeira escolha do jogo
     processar_escolha1(Opcao).
 
+
+
+% Ficar em Casa. Esse Predicado já leva a um final. Por isso volta ao Menu iniciar
 processar_escolha1(1) :-
     tocar_musica('ALazyPerson.mp3'),
     sleep(2),
@@ -88,12 +98,16 @@ processar_escolha1(1) :-
     cor_negrito, sleep(2), escrever_lento("Você foi uma pessoa muito preguiçosa...", 0.09), nl, pausar,
     iniciar.
 
+% Ir para o CI
 processar_escolha1(2) :-
     tocar_musica('ambiente1.mp3'), sleep(2),
     caixa_narrador("Higor lembrou que teria uma prova de arquitetura de computadores."),
     caixa_dialogo("Higor", "Droga! Hoje tem aquela prova de codar em assembly! Não posso faltar..."),
     caixa_narrador("Como Higor estava atrassado ele acabou esquecendo algo e então ele apenas tateia em cima de sua cama com as suas mãos\ne pega a primeira coisa que sente e que sabe que não é roupa suja.\nO que Higor pega em cima da cama?"),
     caixa_escolha('Machado', 'Walkie-Talkie', Opcao),
+
+
+    % Historia segue dependendo
     processar_escolha2(Opcao).
 
 processar_escolha2(1) :-
@@ -192,6 +206,8 @@ processar_escolha2(2) :-
 
     processar_escolha3(Opcao).
 
+
+
 processar_escolha3(1) :-
     tocar_musica('TypeMoon-14.mp3'), sleep(3),
     caixa_dialogo("Higor", "Cara.. acho melhor ficarmos na sala, a gente não sabe qual o perigo que tem lá fora."),
@@ -211,21 +227,59 @@ processar_escolha3(1) :-
     caixa_dialogo("Higor", "Kaio..."), sleep(2),
     caixa_escolha('Ajudar Kaio', 'Abandonar Kaio', Opcao),
 
-    processar_escolha4(Opcao).
+    processar_escolha3_2(Opcao).
 
 
 processar_escolha3(2) :-
-    iniciar.
+    tocar_musica('TypeMoon-14.mp3'), sleep(2),
+    caixa_dialogo("Higor", "Mano.. Vamos sair daqui logo, porque aqui não tem para onde fugir."),
+    caixa_dialogo("Kaio", "Beleza mano! Mas a gemte vai ter passar por esses monstros!"),
+
+    caixa_narrador("Higor e Kaio estão escondidos no canto da sala atrás de cadeiras, eles não sabem bem o que fazer...\nMas precisam sair da sala o mais rápido possível!"),
+
+    caixa_dialogo("Kaio", "Cara, tive uma ideia..."), caixa_dialogo("Higor", "Então fale, rápido!!"),
+
+    caixa_dialogo("Kaio", "Esses zumbis são bem lerdos, eu acho que posso distrair eles, contudo você vai ter que acertar eles isso..."),
+
+    caixa_narrador("Kaio mostra um taco de baisebol"), caixa_dialogo("Higor", "Você é doido sabia, tô achando que a amizade acaba aqui..."), caixa_dialogo("Kaio", "KKK não sei por que mas tô me sentido em um jogo..."),
+    caixa_dialogo("Higor", "Mas é um jogo..."), caixa_dialogo("Kaio", "É um jogo?"), caixa_dialogo("Higor", "Esquece, esquece. Vamso terminar com isso!"), caixa_narrador("Higor pega o taco e fica espreita de Kaio, ambos indo em direção a saída..."),
+    caixa_dialogo("Kaio", "Cara, sério, tô confiando em ti"),caixa_dialogo("Higor", "Fica Tranquillo..."), sleep(2), caixa_dialogo("Kaio", "Se tu errar em morro desgraçado!!!"), caixa_dialogo("Higor", "Ei, por favor. Não faz a classificação indicativa subir..."), nl, nl, nl,
+    parar_musica,
+
+    caixa_dialogo("Higor", "Agora assunto é serio!"), sleep(5), tocar_musica('dangarompaAction2.mp3'), nl, nl,
+
+    escrever_lento("Agora vai começar um pequeno minigame. Palavras vão aparecer na tela e voce tem que digitar ela no tempo certo...", 0.09), nl,
+    escrever_lento("Caso o contrario...", 0.09), nl,
+    escrever_lento("Além disso, o tempo é secreto...Boa Sorte!", 0.09), nl,
+
+    caixa_dialogo("Kaio", "Ei zumbi seboso, olha aqui!"), caixa_narrador("Kaio rebola na frente do zumbi que faz uma cara bem estranha...\nE logo depois avança bem rápido"),
+    caixa_dialogo("Kaio", "É agora Higor! Se liga!"), caixa_dialogo("Higor", "Certo..."),
+
+    minigame_fugir(Resultado, "Acerta na Nuca!", 7, sala), caixa_narrador("Higor acerta a nuca do zumbi com muito estilo. Ele cai no chão mole..."), caixa_dialogo("Higor", "Toma essa!"), caixa_dialogo("Kaio", "Boaaaa"),
+
+    caixa_dialogo("Kaio", "Se liga, lá vem mais um Higor!"), caixa_narrador("Mais um zumbi, dessa vez bem rápido avança em Kaio, ele não se preparou..."),
+
+    caixa_dialogo("Kaio", "Droga!"), minigame_fugir(Resultado, "Desviar rápido e acerta o braço dele!", 25, sala), caixa_narrador("Higor agilmente empurra Kaio desvia do ataque do zumbi e no momento\nEm que o zumbi tentou acertar um ataque em Kaio Higor acertou o braço dele com o taco"),
+    caixa_dialogo("Kaio", "Caramba...tu é o cara..."), caixa_dialogo("Higor", "Nem sei como eu fiz isso..."), caixa_dialogo("Kaio", "Cara vamos só falta aquela orda ali"), caixa_narrador("Ambos avançam em direção a orda de zumbi, eles estavam atacando outros estudantes..."),
+
+    caixa_dialogo("Kaio", "Olha aqui! Um lanche novinho pra vocês!"), caixa_narrador("Kaio acena e dá pulinhos para o ciber zumbis, eles até olham incrédulos...\nLogo depois todos avançam!"),
+
+    caixa_dialogo("Higor", "Fedeu"), caixa_dialogo("Kaio", "Tomamo no papero..."), caixa_narrador("É...agora já era... 😨 😨"), caixa_dialogo("Higor", "Narrador, mais ajuda que não atrapalha..."), caixa_dialogo("Higor", "Tô confiando em ti cara"), caixa_dialogo("Kaio", "Em mim?!"), caixa_dialogo("Higor", "Calado! Isca Viva. Não em você..."),
+
+    caixa_narrador("Todos chegam e pulam em direção a eles..."),
+
+    minigame_fugir(Resultado, "Pular pra cima, girar para esquerda, acertar a nuca do quarto, se abaixar, rasteira no quinto, desviar da garra do sexto e fazer 67", 45, sala), caixa_dialogo("Kaio", "Cara...que isso que tu fez no final?"), caixa_dialogo("Higor", "Sei lá, os cara que programou não tavam bem das ideias..."),
+
+    caixa_dialogo("Higor", "Agora chega de papo! Rumbora!"), tocar_musica('dangarompaAction.mp3'), sleep(3), caixa_narrador("Higor e Kaio saem desesperado da sala e percebem que o CI estava no mais completo caos\npessoas sendo atacadas, conhecidos que pareciam estarem loucos e gritaria por toda a parte"),
+    caixa_narrador("Higor e Kaio vem uma pessoa conhecida que parecia estar fugindo de alguns infectados\nvocês conhecem ele! Era Miguel Lisboa"),
+
+    caixa_escolha('Seguir Miguel Lisboa', 'Tentar fugir do CI', Opcao),
+
+    processar_escolha4(Opcao).
 
 
 
-
-    
-
-    
-
-
-processar_escolha4(1) :-
+processar_escolha3_2(1) :-
     tocar_musica('TypeMoon-14.mp3'), sleep(3),
     caixa_dialogo("Higor", "KAIOOO! NÃO VOU DEIXAR VOCÊ!"),
 
@@ -271,7 +325,7 @@ processar_escolha4(1) :-
 
     caixa_escolha('Seguir Miguel Lisboa', 'Tentar fugir do CI', Opcao),
 
-    processar_escolha5(Opcao)
+    processar_escolha4(Opcao)
 
 
 
@@ -302,7 +356,7 @@ processar_escolha4(1) :-
 
     ).
 
-processar_escolha4(2) :-
+processar_escolha3_2(2) :-
 
     tocar_musica('FriendsInDeath.mp3'), sleep(5),
 
@@ -316,9 +370,10 @@ processar_escolha4(2) :-
 
     caixa_escolha('Seguir Miguel Lisboa', 'Tentar fugir do CI', Opcao),
 
-    processar_escolha5(Opcao).
+    processar_escolha4_2(Opcao).
 
-processar_escolha5(1) :-
+
+processar_escolha4(1) :-
     tocar_musica('dangarompaAction.mp3'), sleep(3),
     caixa_narrador("Higor pensa Miguel Lisboa está ali, preciso segui-lo rápido\nEle então corre em direção a Miguel Lisboa que estava fugindo...\naté que o alcança"),
 
@@ -350,7 +405,13 @@ processar_escolha5(1) :-
     caixa_escolha('Ajudar Miguel', 'Fugir do CI', Opcao),
     processar_escolha6(Opcao).
 
-processar_escolha5(2) :-
+processar_escolha4(2) :-
+    iniciar.
+
+processar_escolha4_2(1) :-
+    iniciar.
+
+processar_escolha4_2(2) :-
     tocar_musica('dangarompaAction.mp3'), sleep(3),
 
     caixa_narrador("Higor enxerga uma brecha ao perceber que boa parte dos infectados está perseguindo Miguel Lisboa"),
@@ -372,7 +433,13 @@ processar_escolha5(2) :-
 
     caixa_escolha('Fugir de carro', 'Fugir de Circular', Opcao),
 
-    processar_escolha6_2(Opcao).
+    processar_escolha6_2(Opcao). % Corrigir as rotas
+
+
+
+processar_escolha5_2(2) :-
+    iniciar.
+    
 
 processar_escolha6_2(1) :-
     tocar_musica('dangarompaAction2.mp3'), sleep(2),
@@ -389,7 +456,7 @@ processar_escolha6_2(1) :-
 
     caixa_narrador("Um zumbi avança rápido em direção a Higor"), pausar,
 
-    minigame_fugir(Resultado, "Desviar", 4),
+    minigame_fugir(Resultado, "Desviar", 4, ci), !,
 
     caixa_narrador("Higor desvia com muita agilidade!"),
 
@@ -397,16 +464,16 @@ processar_escolha6_2(1) :-
 
     caixa_dialogo("Higor", "Solta bixo feio!!"),
 
-    minigame_fugir(Resutado, "Chutar a cabeça dele!", 7),
+    minigame_fugir(Resutado, "Chutar a cabeça dele!", 7, ci), !,
 
-    caixa_dialogo("Higor", "Solta bixo feio!!"), caixa_narrador("Higor acerta u chute em cheio na cabeça do zumbi que estava bem ali..;"),
+    caixa_dialogo("Higor", "Toma essa!!"), caixa_narrador("Higor acerta um chute em cheio na cabeça do zumbi que estava agarrando sua perna..."),
 
     caixa_dialogo("Higor", "Falta bem pouco agora! Eu já estou bem próximo do carro!"), caixa_narrador("Higor chega bem próximo ao carro mas algo cai em cima dele..."),
 
     caixa_narrador("Um zumbi pulou do teto do CI o derrubando no chão..."), caixa_dialogo("Higor", "Ahhh, que droga! Me larga"), caixa_narrador("Outros zumbis começam a se aproximar rapidamente..."),
     caixa_dialogo("Higor", "Soltaaa! Eu não quero morrer!"),
 
-    minigame_fugir(Resultado, "eU nAo qUeRo mOrREr, nAO QUeRo MorrEr", 25), caixa_dialo("Higor", "Eu não quero morrer!"),
+    minigame_fugir(Resultado, "eU nAo qUeRo mOrREr, nAO QUeRo MorrEr", 30, ci), caixa_dialogo("Higor", "Eu não quero morrer!"), !,
 
     caixa_narrador("Higor consegue se desvencilhar do zumbi e ir em direção ao carro"), caixa_dialogo("Higor", "Agora é só entrar! Vai, liga, liga, liga!"),
     caixa_dialogo("Higor", "Boaaa, ligou! Vamos lá!"), parar_musica, tocar_musica('TheRunnerAndTheCrush.mp3'), sleep(5), nl,
@@ -420,9 +487,6 @@ processar_escolha6_2(1) :-
 
 
 processar_escolha6_2(2) :-
-    iniciar.
-
-processar_escolha6_2(1) :-
     iniciar.
 
 

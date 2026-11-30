@@ -101,7 +101,7 @@ ler_opcao(Max, Opcao, escolha) :-
     cor_ciano, cor_negrito, write('-> '), cor_reset,
 
     read_line_to_string(user_input, Texto),
-    tocar_musica('selectChoice.mp3'), sleep(1.5), parar_musica,
+    tocar_musica('selectChoice.mp3'), sleep(2), parar_musica,
 
     % Semelhante a estrutura condicional
     (   number_string(Num, Texto),
