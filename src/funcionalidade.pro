@@ -1,6 +1,19 @@
 :- consult('src/artsASCII.pro').
 :- consult('src/audio.pro').
 :- dynamic tem_item/1.
+:- dynamic meu_numero/1.
+
+
+%Simulação de variável para um dado que precisa ser analisado em uma parte da história, ou seja, Gambiarra
+salvar_numero(Numero) :-
+    retractall(meu_numero(_)),
+    assertz(meu_numero(Numero)).
+
+%Aqui é atribuido um fato válido a N que deve existir em meu_numero, como só existe um número em meu número, ele é atribuido a N.
+obter_numero(N) :-
+    meu_numero(N).
+
+
 
 % Efeito Datilografo - Está funcionando perfeitamente.
 escrever_lento(Texto, 0.06) :-
@@ -144,11 +157,11 @@ cor_reset :-
 
 % Exibir o menu principal - Aqui está toda a lógica de apresentação do Menu Inicial
 menu_principal :-
-    limpar_tela,
+    limpar_tela, cor_reset,
 
     cor_amarelo,
-    write('┌'), repetir_char('─', 100), write('┐'), nl,
-    menu_titulo, nl,
+    write('┌'), repetir_char('─', 100), write('┐'), nl, nl,
+    menu_titulo, nl, nl,
 
     repetir_char(' ', 40), cor_negrito, write("A Story Game"), cor_reset, nl,
 

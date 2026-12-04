@@ -5,6 +5,7 @@
 
 %Meu minigame 1
 minigame_fugir(Resultado, Palavra, Tempo, GamePoint) :-
+    obter_numero(Retorno),
     nl,
     escrever_lento("Digite: ", 0.07), sleep(3), cor_azul, cor_negrito, format('~s', [Palavra]), nl, cor_reset,
     write('-> '), flush_output,
@@ -33,18 +34,18 @@ minigame_fugir(Resultado, Palavra, Tempo, GamePoint) :-
         escrever_lento("ERRO!!", 1), nl, cor_reset,
         Resultado = falha
     ),
-    minigame_result(Resultado, GamePoint).
+    minigame_result(Resultado, GamePoint, Retorno).
 
-minigame_result(Resultado, GamePoint) :-
+minigame_result(Resultado, GamePoint, Retorno) :-
 
     (   Resultado == falha, GamePoint == ci ->
 
         tocar_musica('machadada.mp3'), sleep(3),
-        processar_escolha6_2(1)
+        processar_escolha5_2(Retorno)
 
     ;   Resultado == falha, GamePoint == sala ->
         tocar_musica('machadada.mp3'), sleep(3),
-        processar_escolha3(2)
+        processar_escolha3(Retorno)
 
     ;   Resultado == sucesso ->
         true
@@ -195,7 +196,7 @@ processar_escolha2(2) :-
     caixa_dialogo("Prof. Pômulo", "O que será que foi isso? Um momento turma."),
     caixa_narrador("Pômulo sai para averiguar o que causou aquele barulho"), tocar_musica('andando.mp3'), pausar,
 
-    caixa_narrador("E pouco tempo depois..."), sleep(3), tocar_musica('gritoPomulo.mp3'), sleep(5), tocar_musica('TypeMoon-14.mp3'), sleep(3),
+    caixa_narrador("E pouco tempo depois..."), sleep(3), tocar_musica('gritoPomulo.mp3'), sleep(6), tocar_musica('TypeMoon-14.mp3'), sleep(3),
     caixa_dialogo("Kaio", "O que foi isso??!"), caixa_dialogo("Higor", "Eu não sei cara!"),
 
     caixa_narrador("Algun estudantes correram para ver o que tinha acontecido\noutros ficaram paralisados..."),
@@ -203,6 +204,8 @@ processar_escolha2(2) :-
     caixa_dialogo("Kaio", "O que a gente faz cara?!"),
 
     caixa_escolha('Ficar na sala', 'Sair da sala', Opcao),
+
+    salvar_numero(Opcao),
 
     processar_escolha3(Opcao).
 
@@ -227,10 +230,13 @@ processar_escolha3(1) :-
     caixa_dialogo("Higor", "Kaio..."), sleep(2),
     caixa_escolha('Ajudar Kaio', 'Abandonar Kaio', Opcao),
 
+    salvar_numero(Opcao),
+
     processar_escolha3_2(Opcao).
 
 
 processar_escolha3(2) :-
+
     tocar_musica('TypeMoon-14.mp3'), sleep(2),
     caixa_dialogo("Higor", "Mano.. Vamos sair daqui logo, porque aqui não tem para onde fugir."),
     caixa_dialogo("Kaio", "Beleza mano! Mas a gemte vai ter passar por esses monstros!"),
@@ -259,7 +265,8 @@ processar_escolha3(2) :-
 
     caixa_dialogo("Kaio", "Se liga, lá vem mais um Higor!"), caixa_narrador("Mais um zumbi, dessa vez bem rápido avança em Kaio, ele não se preparou..."),
 
-    caixa_dialogo("Kaio", "Droga!"), minigame_fugir(Resultado, "Desviar rápido e acerta o braço dele!", 25, sala), caixa_narrador("Higor agilmente empurra Kaio desvia do ataque do zumbi e no momento\nEm que o zumbi tentou acertar um ataque em Kaio Higor acertou o braço dele com o taco"),
+    caixa_dialogo("Kaio", "Droga!"), minigame_fugir(Resultado, "Desviar rápido e acerta o braço dele!", 25, sala),
+    caixa_narrador("Higor agilmente empurra Kaio desvia do ataque do zumbi e no momento\nEm que o zumbi tentou acertar um ataque em Kaio Higor acertou o braço dele com o taco"),
     caixa_dialogo("Kaio", "Caramba...tu é o cara..."), caixa_dialogo("Higor", "Nem sei como eu fiz isso..."), caixa_dialogo("Kaio", "Cara vamos só falta aquela orda ali"), caixa_narrador("Ambos avançam em direção a orda de zumbi, eles estavam atacando outros estudantes..."),
 
     caixa_dialogo("Kaio", "Olha aqui! Um lanche novinho pra vocês!"), caixa_narrador("Kaio acena e dá pulinhos para o ciber zumbis, eles até olham incrédulos...\nLogo depois todos avançam!"),
@@ -403,13 +410,17 @@ processar_escolha4(1) :-
     caixa_dialogo("Kaio", "E então Higor?"),
 
     caixa_escolha('Ajudar Miguel', 'Fugir do CI', Opcao),
-    processar_escolha6(Opcao).
+    iniciar.
+
 
 processar_escolha4(2) :-
     iniciar.
 
 processar_escolha4_2(1) :-
-    iniciar.
+    tocar_musica('dangarompaAction.mp3'), sleep(2),
+    caixa_dialogo("Aquele é Miguel Lisboa!! Eu preciso entender o que está acontecendo aqui!"),
+    caixa_narrador("Higor vai em direção a Miguel Lisboa")
+    processar_escolha6_2(opcao).
 
 processar_escolha4_2(2) :-
     tocar_musica('dangarompaAction.mp3'), sleep(3),
@@ -433,15 +444,13 @@ processar_escolha4_2(2) :-
 
     caixa_escolha('Fugir de carro', 'Fugir de Circular', Opcao),
 
-    processar_escolha6_2(Opcao). % Corrigir as rotas
+    salvar_numero(Opcao), %Salvei a opção de escolha, é necessário para o minigame saber que predicado voltar se o jogador falhar
+
+    processar_escolha5_2(Opcao).
 
 
 
-processar_escolha5_2(2) :-
-    iniciar.
-    
-
-processar_escolha6_2(1) :-
+processar_escolha5_2(1) :-
     tocar_musica('dangarompaAction2.mp3'), sleep(2),
 
     caixa_dialogo("Higor", "Vamoooo!"), caixa_narrador("Higor olha ao redor e encontra uma bara de ferro solta do destroços do teto..."),
@@ -464,7 +473,7 @@ processar_escolha6_2(1) :-
 
     caixa_dialogo("Higor", "Solta bixo feio!!"),
 
-    minigame_fugir(Resutado, "Chutar a cabeça dele!", 7, ci), !,
+    minigame_fugir(Resultado, "Chutar a cabeça dele!", 7, ci), !,
 
     caixa_dialogo("Higor", "Toma essa!!"), caixa_narrador("Higor acerta um chute em cheio na cabeça do zumbi que estava agarrando sua perna..."),
 
@@ -486,15 +495,86 @@ processar_escolha6_2(1) :-
     iniciar.
 
 
+processar_escolha5_2(2) :-
+tocar_musica('dangarompaAction.mp3'), sleep(2),
+
+caixa_dialogo("Higor", "É não quero me arriscar com essa quantidade de zumbi.. melhor o circular, mas..."), caixa_narrador("Higor olha para Pômulo zumbi cibernético gigante, parado olhando tudo que se move..."),
+caixa_narrador("Depois uma pequena baratinha chega aos pés de Pômulo..."), parar_musica, tocar_musica('pomuloEsmaga.mp3'), sleep(3), tocar_musica('dangarompaAction.mp3'), pausar,
+
+caixa_dialogo("Higor", "Rapaz..."), caixa_narrador("Se ferrou..."), caixa_dialogo("Higor", "Me ferrei..."), caixa_narrador("Onde Pômulo realizou o impacto com o seu braço gigante formou um cratera de 2 metros de diâmetro...\nE não se preocupem, a baratinha não foi atingida. Pômulo usou pouca força só para assustar."),
+caixa_dialogo("Higor", "Narrador seus comentários não ajudam tanto sabe..."), caixa_dialogo("Higor", "Se aquilo foi pra apenas assustar uma barata, imagina o que ele faria pra me assustar..."), caixa_narrador("Não assustaria tanto quanto uma prova em Assembly..."), caixa_dialogo("Higor", "Realmente faz sentido..."),
+
+caixa_dialogo("Higor", "Agora chega de brincadeira..."), caixa_dialogo("Higor", "Se prepare Pômulo..."), caixa_narrador("Higor pega um bastão de beisebol que estava jogado no chão\nMuito provavelmente usado por outro estudante..."), caixa_dialogo("Higor", "Boraa!!"),
+
+escrever_lento("Agora vai começar um pequeno minigame. Palavras vão aparecer na tela e voce tem que digitar ela no tempo certo...", 0.09), nl,
+escrever_lento("Caso o contrario...", 0.09), nl,
+escrever_lento("Além disso, o tempo é secreto...Boa Sorte!", 0.09), nl,
+
+caixa_narrador("Higor avança com cuidado e de forma discreta se escodendo nos escombros dos poucos zumbis\nque estavam na área..."), caixa_dialogo("Higor", "Droga, tem mesmo no caminho, e eu tenho que passar por ali..."), caixa_dialogo("Higor", "Preciso evitar Pômulo ao máximo..."),
+
+caixa_narrador("Higor se aproxima do zumbi que estava parado de costas..."),
+
+minigame_fugir(Resultado, "Pausa, Mira, e Home Run!", 15, ci),
+
+caixa_narrador("Higor acerta em cheio o zumbi que desmaia na hora!"), caixa_dialogo("Higor", "Toma essa! Agora vamos, tenho que tomar cuidado"), caixa_narrador("Higor segue e está tomando muito cuidado para não chamar a atenção do grandão\nSó tem mais um zumbi para ele ter o caminho livre..."),
+
+caixa_narrador("Um zumbi percebe Higor e avança nele rapidamente o empurrando no chão e tentando morde-lo!"), caixa_dialogo("Higor", "Sai! Droga!"), 
+
+minigame_fugir(Resultado, "Defender a mordida!!", 15, ci), caixa_narrador("Higor consegue se defende com o taco de beisobol e lenvantando."),
+caixa_narrador("Depois ele acerta um ataque brutal no zumbi na sua frente!"), caixa_dialogo("Higor", "Toma essa idiota!"), caixa_narrador("O zumbi cai em uma lata de lixo cheia de destroços que estava atrás dele, fazendo\num grande barulho, até que..."),
+
+caixa_dialogo("Higor", "Quase fui de catatau..."), caixa_dialogo("Higor", "     ?     "), parar_musica, caixa_narrador("Ao longe estava Pômulo olhando nos fundos dos olhos de Higor..."), caixa_narrador("Higor não entendia a lingua dos zumbis mas sabia o que Pômulo estava querendo dizer com olhar..."),
+tocar_musica('gritoZumbiPomulo.mp3'), sleep(3), nl, cor_vermelho, cor_negrito, escrever_lento("WASTED...", 0.8),nl, cor_reset, tocar_musica('dangarompaAction2.mp3'), caixa_narrador("Corre! Ué, cadê ele??"),
+
+
+caixa_dialogo("Higor (Gritos ao Longe)", "Não precisa avisar!!"), caixa_narrador("Pômulo correu em direção a Higor, MUITO RÁPIDO, e destruindo tudo pela frente, seja rápido\nEle não vai pegar leve como com a baratinha..."),nl,
+
+caixa_narrador("Pômulo avança em direção a um carro e não desviar o chutando, você está bem a frente mas o carro\nVoa em sua direção!"), caixa_dialogo("Higor", "Que isso mano!"),
+
+minigame_fugir(Resultado, "Pular para a lateral direta rolando!", 20, ci), caixa_narrador("Higor desvia do carro que se estraçalhou no chão\nnão acho que Higor sobreviveria a isso!"),
+
+caixa_dialogo("Higor", "Caramba, se ferrar!"), caixa_narrador("Higor não tem tempo para pensar e só se lavanta e continua correndo em direção ao circular...\ncontudo quanto mais tempo passa mais Pômulo se aproxima!"),
+
+caixa_narrador("Pômulo chega próximo a Higor que estava correndo e levanta seu braço gigante! Higor ver um carro, vai ter que pular!"), caixa_dialogo("Higor", "Pular o carro?!"), caixa_narrador("Pule não pra tu ver. Decide ai então peste!"),
+
+caixa_escolha("Pular o Carro", "Pular o Carro mas com muita fé", Opcao), tocar_musica('dangarompaAction2'), caixa_dialogo("Higor", "Pular com fé pelo menos né!"),
+
+minigame_fugir(Resultado, "Pular o carro com muita mas muita fé mesmo!", 30, ci), caixa_narrador("Pômulo esmaga o carro como se fosse uma bola de papel..."),
+
+caixa_dialogo("Higor", "Acaba pelo amor de Deus...espera..."), caixa_narrador("Que foi Higor?"), caixa_dialogo("Higor", "Esse cara é muito atrapalhado, muito pesado...hum..."),
+
+caixa_narrador("Higor corre em direção a uma parede do CI ao lado do circular sem motivo algum...\nPômulo consegue remover o seu braço do carro ou melhor o carro do braço pois ele estava balançando ele para o carro sair"), caixa_narrador("Depois sem pensar duas vezes avança em direção a Higor muito rápido e aparentemente bastante irritado!"),
+
+caixa_dialogo("Higor", "Agora preciso correr de verdade..."), 
+
+minigame_fugir(Resultado, "Correr de verdade", 12, ci), caixa_dialogo("Higor", "Vamos, vamos!"), caixa_narrador("Pômulo se aproxima e fica muito próximo a Higor focando toda sua atenção na sua vítima!"),
+
+caixa_narrador("A parede está  a poucos metros Pômulo levanta o braço sem tirar os olhos de Higor e..."),
+
+minigame_fugir(Resultado, "Para abruptamente e pular para a direita!!", 15, ci), tocar_musica('pomuloBateMuro.mp3'), sleep(2), tocar_musica('TheRunnerAndTheCrush.mp3'), caixa_dialogo("Higor", "Não acredito..."),
+
+caixa_narrador("Higor se levanta e começa a descer lágrimas dos seus olhos..."), caixa_dialogo("Higor", "Ué por que estou chorando?? Não faz..."), caixa_dialogo("Higor", "Ah, É por que eu estou vivo...queria estar com o meu amigo também..."),
+
+caixa_narrador("Higor vai em direção ao circular, outros alunos estvam assustados com aquilo e fora  em direção elogiando e agradecendo pelo\nque ele fez mas ele apenas ficou calado"),
+caixa_narrador("Ambos ligaram o circular e conseguriram fugir do CI. Não foi fácil mas tudo foi explicado e as autoridades foram chamadas..."),
+caixa_narrador("Higor na verdade sabia que ele te sobrevivido não significava que esse apocalipse teria acabado, era apenas o inicio..."), nl, nl, sleep(3),
+
+tocar_musica('TheRunnerAndTheCrush.mp3'), sleep(2),
+cor_vermelho, ending_4, nl,
+repetir_char('─', 102), nl,
+cor_negrito, sleep(2), escrever_lento("Você sobreviveu mas isso fez você perceber algo que machucou muito\nvocê era mais forte do que pensava e poderia ter feito mais, salvando aqueles que considera especiais", 0.09), nl, sleep(10), pausar,
+iniciar.
+
+
+
+processar_escolha6_2(1) :-
+    iniciar.
+
 processar_escolha6_2(2) :-
     iniciar.
 
 
-processar_escolha6(1) :-
-    iniciar.
 
-processar_escolha6(2) :-
-    iniciar.
 
 
 
